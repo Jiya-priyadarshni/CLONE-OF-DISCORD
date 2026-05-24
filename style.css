@@ -1,0 +1,197 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --discord-blurple: #5865F2;
+    --discord-dark: #23272A;
+    --discord-bg: #36393F;
+    --discord-sidebar: #202225;
+    --discord-white: #FFFFFF;
+    --discord-text: #B9BBBE;
+}
+
+body {
+    display: flex;
+    background-color: var(--discord-bg);
+    color: var(--discord-white);
+    overflow-x: hidden;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 72px;
+    background-color: var(--discord-sidebar);
+    height: 100vh;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 15px;
+    z-index: 100;
+}
+
+.server-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--discord-bg);
+    border-radius: 50%;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.server-icon:hover {
+    border-radius: 15px;
+    background-color: var(--discord-blurple);
+}
+
+.server-icon.active {
+    border-radius: 15px;
+    background-color: var(--discord-blurple);
+}
+
+.divider {
+    width: 32px;
+    height: 2px;
+    background-color: #4f545c;
+    margin-bottom: 8px;
+}
+
+/* Main Content Layout */
+.main-content {
+    margin-left: 72px;
+    width: 100%;
+}
+
+/* Navbar */
+.navbar {
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    background-color: var(--discord-blurple);
+}
+
+.logo { font-weight: 800; font-size: 24px; }
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li { margin: 0 20px; }
+.nav-links a { text-decoration: none; color: white; font-weight: 600; }
+
+.login-btn {
+    background: white;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+    background-color: var(--discord-blurple);
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-text h1 { font-size: 60px; margin-bottom: 20px; font-weight: 800; }
+.hero-text p { max-width: 700px; margin: 0 auto 30px; line-height: 1.6; font-size: 18px; }
+
+.hero-btns button {
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-white { background: white; color: black; }
+.btn-dark { background: #23272a; color: white; }
+.hero-btns button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+/* Features Grid */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 80px 50px;
+    background-color: white;
+    color: black;
+}
+
+.feature-card {
+    padding: 40px;
+    background: #f6f6f6;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.feature-card:hover { transform: scale(1.02); background: #ebedef; }
+
+/* Chat Preview */
+.chat-preview {
+    padding: 100px 50px;
+    background: var(--discord-bg);
+}
+
+.chat-box {
+    background: #2f3136;
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.message { display: flex; margin-bottom: 20px; }
+.avatar { width: 40px; height: 40px; background: #ed4245; border-radius: 50%; margin-right: 15px; }
+.avatar.blue { background: var(--discord-blurple); }
+.user { font-weight: bold; color: white; display: block; margin-bottom: 5px; }
+.msg-content p { color: var(--discord-text); }
+
+/* Footer */
+.footer {
+    background: var(--discord-dark);
+    padding: 80px 50px 30px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.footer-links a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .nav-links, .login-btn { display: none; }
+    .hero-text h1 { font-size: 36px; }
+    .sidebar { display: none; }
+    .main-content { margin-left: 0; }
+    .hero-btns { display: flex; flex-direction: column; }
+}
